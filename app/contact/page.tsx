@@ -3,12 +3,6 @@ import { useEffect, useState } from 'react';
 
 export default function Contact() {
   const [isDark, setIsDark] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const observer = () => {
@@ -20,27 +14,6 @@ export default function Contact() {
     mutationObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => mutationObserver.disconnect();
   }, []);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    // Here you would typically send the form data to a backend
-    console.log('Form submitted:', formData);
-    
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setFormData({ name: '', email: '', message: '' });
-      setSubmitted(false);
-    }, 3000);
-  };
 
   return (
     <div className="relative min-h-screen flex items-center justify-center w-full overflow-hidden">
@@ -146,9 +119,9 @@ export default function Contact() {
               </div>
 
               <div className="bg-gradient-to-r from-green-500 to-blue-500 rounded-2xl shadow-xl p-8 text-white">
-                <h3 className="text-xl font-semibold mb-3">Let's Work Together!</h3>
+                <h3 className="text-xl font-semibold mb-3">Let&apos;s Work Together!</h3>
                 <p className="mb-4">
-                  I'm always interested in hearing about new projects and opportunities.
+                  I&apos;m always interested in hearing about new projects and opportunities.
                   Feel free to reach out!
                 </p>
                 <div className="flex gap-4">
